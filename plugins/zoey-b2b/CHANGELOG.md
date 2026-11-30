@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.1.1 – 2026-11-30
-- Icon moved to `.claude-plugin/icon.png` for the plugin directory; install commands use the `zoeyinc/claude-plugins` repo.
+- Listing icon moved into the manifest folder for the plugin directory; install commands use the `zoeyinc/claude-plugins` repo.
 
 ## 0.1.0 – 2026-11-30
 - Listing icon, support, privacy and terms links.
