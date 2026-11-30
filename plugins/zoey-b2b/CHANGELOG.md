@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 – 2026-11-30
+- Listing links: repository and documentation (help article).
+
 ## 0.1.1 – 2026-11-30
 - Listing icon moved into the manifest folder for the plugin directory; install commands use the `zoeyinc/claude-plugins` repo.
 
