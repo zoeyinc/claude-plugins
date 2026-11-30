@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1 – 2026-11-30
+- Icon moved to `.claude-plugin/icon.png` for the plugin directory; install commands use the `zoeyinc/claude-plugins` repo.
+
 ## 0.1.0 – 2026-11-30
 - Listing icon, support, privacy and terms links.
 - First version: email order import skill (`email-order-import`) with 10-step guided setup, run, improve and review modes.
