@@ -1,0 +1,15 @@
+{
+  "name": "zoey",
+  "description": "Claude plugins from Zoey for Zoey commerce stores",
+  "owner": {
+    "name": "Zoey, Inc.",
+    "url": "https://www.zoey.com"
+  },
+  "plugins": [
+    {
+      "name": "zoey-b2b",
+      "source": "./plugins/zoey-b2b",
+      "description": "Turn order emails into Zoey drafts, orders or quotes, with a guided setup."
+    }
+  ]
+}

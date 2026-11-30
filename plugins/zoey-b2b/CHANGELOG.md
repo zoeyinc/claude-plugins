@@ -1,0 +1,6 @@
+# Changelog
+
+## 0.1.0 – 2026-11-30
+- Listing icon, support, privacy and terms links.
+- First version: email order import skill (`email-order-import`) with 10-step guided setup, run, improve and review modes.
+- Creates drafts, orders or quotes through the Zoey MCP; attaches source files (`cart_attachments_add`, `quotes_attachments_add`, `orders_attachments_add`) and adds the email to comments.
