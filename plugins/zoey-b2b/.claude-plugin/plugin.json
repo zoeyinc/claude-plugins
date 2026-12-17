@@ -1,7 +1,7 @@
 {
   "name": "zoey-b2b",
   "displayName": "Zoey B2B",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Skills for Zoey B2B commerce stores. Turns incoming order emails (PDF, CSV, Excel, scans or plain text) into Zoey drafts, orders or quotes through your store's Zoey MCP connector, with a guided setup and a rulebook you keep improving.",
   "author": {
     "name": "Zoey, Inc.",

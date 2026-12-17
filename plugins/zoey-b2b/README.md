@@ -12,13 +12,6 @@ Turns the emails your business receives — order requests, purchase orders, ord
 2. Claude walks you through 10 steps: connect your email, connect your Zoey store, answer a few questions, review sample emails together, answer the detailed questions your samples raise, run tests, confirm the rules, schedule the import, set up notifications, and learn how to keep improving it.
 3. After setup, say **"update the order import rules"** whenever something new comes in that the import should handle, or **"review the order import"** for a summary of what needed review and suggested fixes.
 
-#### Claude Code
-
-```
-/plugin marketplace add zoeyinc/claude-plugins
-/plugin install zoey-b2b@zoey
-```
-
 ### What you need
 
 - Your Zoey store's connector (see below), connected as a dedicated Zoey admin user with only the permissions the import needs.
