@@ -21,9 +21,39 @@ Turns the emails your business receives — order requests, purchase orders, ord
 
 ### What you need
 
-- A Zoey store with **Settings › MCP Server** enabled. Claude shows you how to copy your store's connector URL and connect it. We recommend connecting as a dedicated Zoey admin user with only the permissions the import needs.
+- Your Zoey store's connector (see below), connected as a dedicated Zoey admin user with only the permissions the import needs.
 - Your order inbox connected to Claude (for example Google Workspace or Microsoft 365).
 - A few real order emails to set it up with.
+
+### Your store's Zoey connector
+
+Each Zoey store runs its own MCP server, hosted by Zoey on the store's own domain. Its address is your store's address followed by `/mcp`:
+
+```
+https://<your store's domain>/mcp
+```
+
+For example `https://www.yourstore.com/mcp`. The exact address is shown under **Connector URL** in your Zoey admin at **Settings › MCP Server**, where **Allow AI apps to connect** must be set to **Yes**. In Claude, add it as a custom connector, then sign in to your Zoey admin and click **Authorize**. The connector can do only what that admin user's role allows.
+
+The connector has five tools:
+
+| Tool | What it does | Used by the import |
+|---|---|---|
+| `zoey_search_endpoints` | Finds Zoey API endpoints by keyword | Yes |
+| `zoey_describe_endpoint` | Shows an endpoint's parameters and body | Yes |
+| `zoey_read` | Reads store data (accounts, customers, products, carts, quotes, orders) | Yes |
+| `zoey_write` | Creates or updates store data (carts, drafts, quotes, orders, comments, attachments, contacts) | Yes |
+| `zoey_delete` | Deletes store data | **No, never** |
+
+Every call is limited to an approved list of Zoey endpoints.
+
+### Permissions the import uses
+
+The scheduled import asks before using a tool. Allow only these, for the scheduled task only, and decline anything else:
+
+- **Zoey connector:** `zoey_search_endpoints`, `zoey_describe_endpoint`, `zoey_read`, `zoey_write`. Never `zoey_delete`.
+- **Email connector** (Gmail or Microsoft 365): search the inbox, read a message, download an attachment, and create or apply labels (or Outlook categories).
+- **Notifications:** only the send-message tool for each destination you chose in setup, for example Slack or Teams "send message", or your email connector's "send" or "create draft".
 
 ### How it behaves
 

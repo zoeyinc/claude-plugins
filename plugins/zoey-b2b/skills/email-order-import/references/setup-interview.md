@@ -34,8 +34,8 @@ If their provider has no connector, say so, and suggest forwarding order emails 
 1. If the Zoey tools are already available, run the health check and confirm the store with the merchant. If more than one Zoey store is connected, ask which one.
 2. Otherwise, walk them through it:
    1. **Choose the admin user.** The connection can do whatever that admin user's role allows. Recommend creating a dedicated admin user (e.g. "Claude Order Import") with a role limited to what the import needs: drafts/orders/quotes, customers and accounts read (plus write if contacts will be added), catalog read. This also makes everything the import does easy to trace.
-   2. In the Zoey admin go to **Settings › MCP Server** and click **Copy** next to **Connector URL**. If the page says AI apps can't connect, set **Allow AI apps to connect** to **Yes** and click **Save Settings**.
-   3. In Claude, add a **custom connector** and paste that URL. (On Team/Enterprise plans an Owner may need to add the connector for the organization first.)
+   2. The connector address is the store's own address followed by `/mcp`, for example `https://www.yourstore.com/mcp`. The exact address is shown under **Connector URL** in the Zoey admin at **Settings › MCP Server**. If that page says AI apps can't connect, set **Allow AI apps to connect** to **Yes** and click **Save Settings**.
+   3. In Claude, add a **custom connector** and enter that whole address. It is Zoey's MCP server for their own store; its tools are listed in this plugin's README under "Your store's Zoey connector". (On Team/Enterprise plans an Owner may need to add the connector for the organization first.)
    4. Claude opens the Zoey login: sign in **as the user from step 1**, review the request, click **Authorize**.
    5. If the Zoey tools don't appear in this chat, start a new chat and say "continue order import setup". Nothing has been saved to the store yet.
 3. Test it: read the store's health check and list a few company accounts, and ask the merchant to confirm it's the right store.
@@ -141,12 +141,12 @@ Draft or automatic
 
 ## Step 8 of 10 – Schedule the job
 
-**Goal:** the import runs on its own.
+**Goal:** the import runs on a schedule.
 
 1. How often? Hourly during business hours, every few hours, or once or twice a day. (Scheduled tasks run at most hourly.) Which time zone and days?
 2. Maximum emails per run (recommend 25; more wait for the next run).
-3. Create the scheduled task with the prompt in `scheduled-task-prompt.md` and the approved rulebook pasted in. Make sure its approval setting lets it run unattended; otherwise it stops at the first write and waits.
-4. Run it once now and check the result together.
+3. Create the scheduled task with the prompt in `scheduled-task-prompt.md` and the approved rulebook pasted in.
+4. Run it once now and check the result together. When Claude asks for permission to use a tool, allow only the tools in the plugin README's "Permissions the import uses" list, and only for this task. Decline any other tool. If a later run stops to ask about a tool on that list, approving it then is fine.
 
 **Done when:** the scheduled task exists, has run once successfully, and the merchant saw the result.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 – 2026-12-17
+- Setup now lists the specific tools to allow for the scheduled import (README: "Permissions the import uses").
+- README documents your store's Zoey connector: its address (`https://<your store's domain>/mcp`) and its five tools.
+
 ## 0.1.2 – 2026-11-30
 - Listing links: repository and documentation (help article).
 

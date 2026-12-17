@@ -20,4 +20,4 @@ RULEBOOK:
 <paste the approved rulebook here>
 ```
 
-Use the schedule from setup Step 8. Make sure the task's approval setting lets it run unattended; otherwise it stops at the first write and waits for approval. Run it once right after creating it to confirm it works.
+Use the schedule from setup Step 8. Run it once right after creating it, with the merchant, to confirm it works. When it asks for permission to use a tool, the merchant allows only the tools in the plugin README's "Permissions the import uses" list, for this task only, and declines anything else.
